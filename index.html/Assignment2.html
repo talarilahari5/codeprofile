@@ -1,0 +1,97 @@
+<html>
+    <head>
+        <title>USER INFORMATION</title>
+        <style>
+            
+        </style>
+    </head>
+    <body><center>
+            <h1>USER INFORMATION</h1>
+            <form method="get">
+                First Name:<input type="text" id="name"/><br><br>
+                Last Name:<input type="text" id="name"/><br><br>
+                Address:<input type="text" id="Address"/><br><br>
+                Email ID:<input type="email" id="mail"/><br><br>
+                date of birth:<input type="date" id="date"/><br><br>
+            </form>
+            </center> <br><br><hr>
+            <video width="320" height="240"  autoplay>
+                <source src="https://videos.pexels.com/video-files/29072533/12565128_3840_2160_25fps.mp4"
+                type="video/mp4">
+            </video><hr>
+            <audio>
+                <source src="https://pixabay.com/music/search/genre/upbeat/"
+                type="audio/mp3">
+            </audio><hr>
+            <h1>Two circles</h1>
+            <svg width="200" height="100">
+                <circle cx="50" cy="50" r="40" stroke="black" stroke-width="3"  fill="red"/>
+                <circle cx="150" cy="50" r="40" stroke="black" stroke-width="3" fill="blue"/>
+             </svg><hr>
+             <h2>Store and Display User Information</h2>
+             <form id="userinfoForm">
+                <label for="firstName">FirstName:</label>
+                <input type="text" id="firstName" name="firstName"><br>
+                <label for="lastName">LastName:</label>
+                <input type="text" id="lastName" name="LastName"><br>
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob"name="dob"><br><br>
+                <button type="button" onclick="SaveToLocalStorage()">Save To Local Storage</button>
+             </form><hr>
+             <h2> Stored Data from Local Storage</h2>
+             <div id="displayArea"></div>
+             <script>
+                //Function to save data to local storage
+                function SaveToLocalStorage() {
+                    const firstName =
+                    document.getElementById('firstName').value;
+                    const LastName =
+                    document.getElementById('lastName').value;
+                    const dob =
+                    document.getElementById('dob').value;
+                    //check if storage is supported
+                    if (typeof(Storage) !== "undefined"){
+                        localStorage.setItem('userFirstName',firstName)
+                        localStorage.setItem('userLastName',lastName)
+                        localStorage.setItem('userDob',dob)
+                        alert('Data Saved to local storage!');
+                        displayLocalStorageContent();
+                    }
+                    else{
+                        alert('Sorry your browser does not support web storage...');
+                    }
+                }
+                //function to retrieve and display data from local storage
+                function displayLocalStorageContent(){
+                    const displayArea=
+                    document.getElementById('displayArea');
+                    displayArea.innerHTML='';//clear previous content
+                    //retrieve the data 
+                    const storedFirstName=
+                    localStorage.setItem('userFirstName',firstName);
+                    const storedLastName=
+                    localStorage.setItem('userLastName',lastName);
+                    const storedDob=
+                    localStorage.setItem('userDob',dob);
+                    if (storedFirstName || storedLastName || storedDob){
+                        let content="<h3> Retrived Information:</h3>";
+                        if (storedFirstName) {
+                            content+='<p><strong>First Name:</strong>${storedFirstName}</p>';
+                        }
+                        if (storedLastName ) {
+                            content+='<p><strong>Last Name:</strong>${storedLastName}</p>';
+                        }
+                        if (storedDob) {
+                            content+='<p><strong>Date of Birth:</strong>${storedDob}</p>';
+                        }
+                        displayArea.innerHTML= content;
+                    }
+                    else {
+                        displayArea.innerHTML="<p>No data found in local storage.</p>";
+                    }
+                }
+                //call this function when the page loads to display any existing data
+                window.onload = displayLocalStorageContent;
+             </script>
+    </body>
+</html>
